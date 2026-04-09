@@ -31,14 +31,14 @@ dependencies {
     implementation(libs.ktor.client.logging)
     implementation(libs.logback.classic)
 
-    // DI
-    implementation(libs.koin.core)
-
-    // Database (optional — remove if unused)
-    // implementation(libs.exposed.core)
-    // implementation(libs.exposed.dao)
-    // implementation(libs.exposed.jdbc)
-    // implementation(libs.sqlite.jdbc)
+    // Database
+    implementation(libs.exposed.core)
+    implementation(libs.exposed.dao)
+    implementation(libs.exposed.jdbc)
+    implementation(libs.postgresql)
+    implementation(libs.hikari)
+    implementation(libs.flyway.core)
+    implementation(libs.flyway.postgresql)
 
     // Optional functional helpers
     // implementation(libs.arrow.core)
@@ -49,6 +49,14 @@ dependencies {
     testImplementation(libs.kotest.assertions.core)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
+}
+
+tasks.jar {
+    manifest {
+        attributes["Main-Class"] = "MainKt"
+    }
+    from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 tasks.test {

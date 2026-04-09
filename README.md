@@ -1,6 +1,6 @@
 # kotlin-default-proj
 
-A minimal Kotlin JVM starter I clone for take-home interviews. Ktor client, Koin DI,
+A minimal Kotlin JVM starter I clone for take-home interviews. Ktor client,
 Gson, JUnit 5 + MockK + Kotest + Turbine wired up and ready.
 
 ## Run
@@ -19,12 +19,13 @@ Gson, JUnit 5 + MockK + Kotest + Turbine wired up and ready.
 
 ```
 src/main/kotlin/
-  Main.kt              # entry point, starts Koin
-  di/AppModule.kt      # Koin module — register singletons/factories here
+  Main.kt              # entry point
   network/ApiClient.kt # Ktor HttpClient with JSON + logging
-  data/model/          # @Serializable domain models
+  data/model/          # domain models
   data/repository/     # repository interfaces + impls
   util/Extensions.kt   # misc stdlib extensions
+src/main/resources/
+  example-items.json   # sample data loaded at startup
 ```
 
 ## Optional modules
